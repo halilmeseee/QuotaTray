@@ -1,0 +1,10 @@
+/dist
+/ai/
+/.claude/
+/.t3/
+*.db
+*.db-wal
+*.db-shm
+*.jsonl
+*.log
+.env
