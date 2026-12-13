@@ -31,12 +31,6 @@ pub fn build(app: &AppHandle) -> tauri::Result<()> {
                 }
             }
         });
-    #[cfg(target_os = "linux")]
-    let builder = builder.menu(&linux_menu(app, None)?).on_menu_event(|app, e| match e.id.as_ref() {
-        "open" => show_main(app),
-        "quit" => app.exit(0),
-        _ => {}
-    });
     builder.build(app)?;
 
     if let Some(w) = app.get_webview_window("main") {
@@ -192,44 +186,4 @@ pub fn update_tooltip(app: &AppHandle, snap: &Snapshot) {
         })
         .collect();
     let _ = tray.set_tooltip(Some(format!("QuotaTray\n{}", parts.join(" · "))));
-    #[cfg(target_os = "linux")]
-    if let Ok(menu) = linux_menu(app, Some(snap)) {
-        let _ = tray.set_menu(Some(menu));
-    }
-}
-
-#[cfg(target_os = "linux")]
-fn exit_label(app: &AppHandle) -> &'static str {
-    let lang = app.state::<AppState>().config.lock().unwrap().lang.clone();
-    let tr = match lang.as_str() {
-        "tr" => true,
-        "en" => false,
-        _ => std::env::var("LC_ALL")
-            .or_else(|_| std::env::var("LANG"))
-            .map(|l| l.to_lowercase().starts_with("tr"))
-            .unwrap_or(false),
-    };
-    if tr {
-        "Çıkış"
-    } else {
-        "Exit"
-    }
-}
-
-/// Linux tray menus are native (no tray click events there): percent lines, then Exit.
-#[cfg(target_os = "linux")]
-fn linux_menu(app: &AppHandle, snap: Option<&Snapshot>) -> tauri::Result<tauri::menu::Menu<tauri::Wry>> {
-    use tauri::menu::{Menu, MenuItem, PredefinedMenuItem};
-    let menu = Menu::new(app)?;
-    menu.append(&MenuItem::with_id(app, "open", "QuotaTray", true, None::<&str>)?)?;
-    menu.append(&PredefinedMenuItem::separator(app)?)?;
-    for t in snap.iter().flat_map(|s| s.tools.iter()).filter(|t| t.installed) {
-        if let Some(p) = t.percent {
-            let short = t.name.split(' ').next().unwrap_or(t.name);
-            menu.append(&MenuItem::new(app, format!("{short}: %{p:.0}"), false, None::<&str>)?)?;
-        }
-    }
-    menu.append(&PredefinedMenuItem::separator(app)?)?;
-    menu.append(&MenuItem::with_id(app, "quit", exit_label(app), true, None::<&str>)?)?;
-    Ok(menu)
 }

@@ -37,8 +37,3 @@ pub fn apply(hwnd: isize) -> bool {
         ) == 0
     }
 }
-
-#[cfg(not(windows))]
-pub fn apply(_hwnd: isize) -> bool {
-    false
-}

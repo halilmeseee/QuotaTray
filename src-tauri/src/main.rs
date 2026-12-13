@@ -219,14 +219,10 @@ fn apply_theme(app: &AppHandle, theme: &str) {
 }
 
 fn config_dir() -> PathBuf {
-    let base = if cfg!(windows) {
-        std::env::var_os("APPDATA").map(PathBuf::from)
-    } else {
-        std::env::var_os("XDG_CONFIG_HOME")
-            .map(PathBuf::from)
-            .or_else(|| model::home_dir().map(|h| h.join(".config")))
-    };
-    base.unwrap_or_default().join("com.halilmeseee.quotatray")
+    std::env::var_os("APPDATA")
+        .map(PathBuf::from)
+        .unwrap_or_default()
+        .join("com.halilmeseee.quotatray")
 }
 
 fn main() {

@@ -6,7 +6,7 @@
 
 ## English
 
-QuotaTray is a small system tray app (Tauri v2, Rust) that shows how much of your Claude Code, Gemini CLI (Antigravity) and Codex CLI quota you have used, as three ring gauges. It reads local files only. No network, no cookies, no browser sessions.
+QuotaTray is a small Windows 10/11 system tray app (Tauri v2, Rust) that shows how much of your Claude Code, Gemini CLI (Antigravity) and Codex CLI quota you have used, as three ring gauges. It reads local files only. No network, no cookies, no browser sessions.
 
 ![QuotaTray light theme, Turkish UI](docs/screenshot-light.png)
 
@@ -40,8 +40,7 @@ Sessions started from other tools (for example T3 Code) write to the same folder
 
 The limits are not available locally, so they are configurable. Edit `config.json` and the app picks it up on the next refresh:
 
-- Windows: `%APPDATA%\com.halilmeseee.quotatray\config.json`
-- Linux: `~/.config/com.halilmeseee.quotatray/config.json`
+`%APPDATA%\com.halilmeseee.quotatray\config.json`
 
 ```json
 {
@@ -60,38 +59,27 @@ The limits are not available locally, so they are configurable. Edit `config.jso
 
 ### Install
 
-**Windows**: download `QuotaTray_Setup.exe` from the [releases page](https://github.com/halilmeseee/QuotaTray/releases) and run it. It installs per user (no administrator rights) and can add QuotaTray to Windows startup. Startup launches hidden in the tray. Uninstall from Settings > Apps > Installed apps. The uninstaller asks whether to keep your settings. A portable `QuotaTray.exe` is also attached to each release. The binaries are not code-signed, so SmartScreen may show a warning.
+Windows 10 and 11 only. Download `QuotaTray_Setup.exe` from the [releases page](https://github.com/halilmeseee/QuotaTray/releases) and run it. It installs per user (no administrator rights) and can add QuotaTray to Windows startup. Startup launches hidden in the tray. Uninstall from Settings > Apps > Installed apps. The uninstaller asks whether to keep your settings. A portable `QuotaTray.exe` is also attached to each release. The binaries are not code-signed, so SmartScreen may show a warning.
 
-**Linux** (untested, build on Linux first):
-
-```sh
-sh scripts/install.sh --autostart   # omit --autostart to skip startup entry
-sh scripts/uninstall.sh --purge     # remove everything, including settings
-```
 
 ### Build from source
 
 Requirements:
 
 - Rust (stable).
-- Windows: MSVC Build Tools and the WebView2 runtime (included in Windows 11). Inno Setup 6 for the installer.
-- Linux: `sudo apt install libwebkit2gtk-4.1-dev libayatana-appindicator3-dev librsvg2-dev`
+- MSVC Build Tools and the WebView2 runtime (included in Windows 11). Inno Setup 6 for the installer.
 
 ```sh
 cargo install tauri-cli --version "^2" --locked   # once
 cargo tauri build
 ```
 
-The binary is `src-tauri/target/release/quotatray` (`quotatray.exe` on Windows). Plain `cargo build --release --manifest-path src-tauri/Cargo.toml` works too. No Node or Python is needed.
+The binary is `src-tauri/target/release/quotatray.exe`. Plain `cargo build --release --manifest-path src-tauri/Cargo.toml` works too. No Node or Python is needed.
 
-Installer and archive:
+Installer:
 
 ```powershell
 powershell -ExecutionPolicy Bypass -File scripts/build.ps1   # dist\QuotaTray_Setup.exe
-```
-
-```sh
-sh scripts/build.sh                                          # dist/quotatray-linux-<arch>.tar.gz
 ```
 
 Run the app with `--hidden` to start in the tray without opening the window.
@@ -103,14 +91,14 @@ To regenerate the icons from a source image: `powershell -File scripts/make-icon
 ```text
 ui/            HTML, CSS and JS frontend (no dependencies, no build step)
 src-tauri/     Rust backend: readers, tray, window handling
-scripts/       Icon, build and Linux install scripts
+scripts/       Icon and build scripts
 installer/     Inno Setup script
 docs/          Screenshots
 ```
 
 ## Türkçe
 
-QuotaTray, Claude Code, Gemini CLI (Antigravity) ve Codex CLI kotanızın ne kadarını kullandığınızı üç halka göstergesiyle gösteren küçük bir sistem tepsisi uygulamasıdır (Tauri v2, Rust). Yalnızca yerel dosyaları okur. İnternet isteği, cookie veya tarayıcı oturumu kullanmaz.
+QuotaTray, yalnızca Windows 10/11 için sunulan ve Claude Code, Gemini CLI (Antigravity) ve Codex CLI kotanızın ne kadarını kullandığınızı üç halka göstergesiyle gösteren küçük bir sistem tepsisi uygulamasıdır (Tauri v2, Rust). Yalnızca yerel dosyaları okur. İnternet isteği, cookie veya tarayıcı oturumu kullanmaz.
 
 ### Özellikler
 
@@ -142,36 +130,28 @@ Başka araçlardan (örneğin T3 Code) başlatılan oturumlar aynı klasörlere 
 
 Limitler yerelde bulunmadığı için ayarlanabilir. `config.json` dosyasını düzenleyin; uygulama bir sonraki yenilemede okur:
 
-- Windows: `%APPDATA%\com.halilmeseee.quotatray\config.json`
-- Linux: `~/.config/com.halilmeseee.quotatray/config.json`
+`%APPDATA%\com.halilmeseee.quotatray\config.json`
 
 Anahtarlar yukarıdaki İngilizce bölümdeki örnekle aynıdır. `theme`: `system`, `dark`, `light`. `lang`: `auto`, `tr`, `en`.
 
 ### Kurulum
 
-**Windows**: [Releases sayfasından](https://github.com/halilmeseee/QuotaTray/releases) `QuotaTray_Setup.exe` dosyasını indirip çalıştırın. Kullanıcı bazlı kurulur (yönetici hakkı gerekmez) ve istenirse Windows başlangıcına eklenir. Başlangıçta tepsiye gizli açılır. Kaldırmak için Ayarlar > Uygulamalar > Yüklü uygulamalar bölümünü kullanın; kaldırıcı ayarlarınızı koruyup korumayacağını sorar. Her sürümde taşınabilir `QuotaTray.exe` de bulunur. İkili dosyalar imzalı değildir, SmartScreen uyarı gösterebilir.
+Yalnızca Windows 10 ve 11. [Releases sayfasından](https://github.com/halilmeseee/QuotaTray/releases) `QuotaTray_Setup.exe` dosyasını indirip çalıştırın. Kullanıcı bazlı kurulur (yönetici hakkı gerekmez) ve istenirse Windows başlangıcına eklenir. Başlangıçta tepsiye gizli açılır. Kaldırmak için Ayarlar > Uygulamalar > Yüklü uygulamalar bölümünü kullanın; kaldırıcı ayarlarınızı koruyup korumayacağını sorar. Her sürümde taşınabilir `QuotaTray.exe` de bulunur. İkili dosyalar imzalı değildir, SmartScreen uyarı gösterebilir.
 
-**Linux** (test edilmedi, önce Linux'ta derleyin):
-
-```sh
-sh scripts/install.sh --autostart   # başlangıç kaydı istemiyorsanız --autostart'ı çıkarın
-sh scripts/uninstall.sh --purge     # ayarlar dahil her şeyi kaldırır
-```
 
 ### Kaynaktan derleme
 
 Gereksinimler:
 
 - Rust (stable).
-- Windows: MSVC Build Tools ve WebView2 çalışma zamanı (Windows 11'de hazır gelir). Kurulum paketi için Inno Setup 6.
-- Linux: `sudo apt install libwebkit2gtk-4.1-dev libayatana-appindicator3-dev librsvg2-dev`
+- MSVC Build Tools ve WebView2 çalışma zamanı (Windows 11'de hazır gelir). Kurulum paketi için Inno Setup 6.
 
 ```sh
 cargo install tauri-cli --version "^2" --locked   # bir kez
 cargo tauri build
 ```
 
-Çıktı `src-tauri/target/release/quotatray` (Windows'ta `quotatray.exe`). `cargo build --release --manifest-path src-tauri/Cargo.toml` de çalışır. Node veya Python gerekmez.
+Çıktı `src-tauri/target/release/quotatray.exe`. `cargo build --release --manifest-path src-tauri/Cargo.toml` de çalışır. Node veya Python gerekmez.
 
 Kurulum paketi: `powershell -ExecutionPolicy Bypass -File scripts/build.ps1` komutu `dist\QuotaTray_Setup.exe` üretir. Uygulamayı `--hidden` ile başlatırsanız pencere açılmadan tepsiye gizli başlar.
 
